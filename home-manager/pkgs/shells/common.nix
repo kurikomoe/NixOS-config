@@ -40,6 +40,7 @@ in {
     yazi
     helix
 
+    # re-enable this after pr#469
     (repos.pkgs-kuriko-nur.shellfirm)
 
     fd

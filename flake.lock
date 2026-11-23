@@ -573,11 +573,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1795213526,
-        "narHash": "sha256-oTSmyWcqpkSqMayiEcgxx7wnlhpHLMsyKiDTDvSIo+o=",
+        "lastModified": 1795245001,
+        "narHash": "sha256-5H3186oj2LLLNAV8Q0M927JJzVGIpmbZlEsstCVMuO0=",
         "owner": "kurikomoe",
         "repo": "nur-packages",
-        "rev": "1d188138f5fc71fcddd31f1fc510ef30d18948b0",
+        "rev": "a1dc0a68be49d6db101d49ecf118064e88e0d543",
         "type": "github"
       },
       "original": {
@@ -861,11 +861,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795217488,
-        "narHash": "sha256-IHDIu0HhBrFem/uL/VAvYbPSq1U8VireoJs+7GVOwWY=",
+        "lastModified": 1795245363,
+        "narHash": "sha256-rUq2dmislWq7H73vJXDtEEk3iLkF3EBsAZAKGO2KJAQ=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "24558a54a4631d353de347097e5998a5901d4a17",
+        "rev": "a3a5e8bab613004254a4cf4ebc6d1829e57cc039",
         "type": "github"
       },
       "original": {

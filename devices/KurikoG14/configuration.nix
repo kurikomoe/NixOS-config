@@ -125,7 +125,7 @@ p @ {
     fish.enable = true;
   };
 
-  time.timeZone = "Asia/Japan";
+  time.timeZone = "Asia/Tokyo";
 
   services = {
     # conflic with time.timeZone
