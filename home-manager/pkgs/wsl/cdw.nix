@@ -1,6 +1,7 @@
 {...}: let
 in {
-  programs.zsh.initExtra = ''
+  # programs.zsh.initExtra = ''
+  programs.zsh.initContent = ''
     cdw() {
         local win_path="$1"
         if [ -z "$win_path" ]; then

@@ -41,7 +41,10 @@ in {
     helix
 
     # re-enable this after pr#469
-    (repos.pkgs-kuriko-nur.shellfirm)
+    # (repos.pkgs-kuriko-nur.shellfirm)
+    (repos.pkgs-kuriko-nur.shellfirm.overrideAttrs (_: {
+      doCheck = false;
+    }))
 
     fd
     sd

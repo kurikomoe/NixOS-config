@@ -111,7 +111,7 @@
             distrobox
             distrobox-tui
 
-            gemini-cli-bin
+            antigravity-cli
 
             poppler-utils
 
