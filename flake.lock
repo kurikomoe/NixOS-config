@@ -99,11 +99,11 @@
     "fishPlugin-autopair": {
       "flake": false,
       "locked": {
-        "lastModified": 1656950411,
-        "narHash": "sha256-qt3t1iKRRNuiLWiVoiAYOu+9E7jsyECyIqZJ/oRIT1A=",
+        "lastModified": 1796735326,
+        "narHash": "sha256-i3BAZUL6S9AKoiKr7r7310khoRcGOt+FaXtOoE19Vy0=",
         "owner": "jorgebucaran",
         "repo": "autopair.fish",
-        "rev": "4d1752ff5b39819ab58d7337c69220342e9de0e2",
+        "rev": "b9aaa204cbcacb8f97ab1c07b9773f864947bd85",
         "type": "github"
       },
       "original": {
@@ -573,11 +573,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1796682536,
-        "narHash": "sha256-U9U/7W8jBFQ9ad9EK7UPrt+QR6EoGx9Rvpid4L0dCng=",
+        "lastModified": 1796768446,
+        "narHash": "sha256-gVExd0Q6R++/DA6Ot3ewADuz6f2xrq6vhwOh7DgDp/w=",
         "owner": "kurikomoe",
         "repo": "nur-packages",
-        "rev": "9a8f3e3bac5560e0ca02c2155f8193ff1c4f1154",
+        "rev": "db2c8fd557067c6a91e8bbb0c5d3db99be67b25a",
         "type": "github"
       },
       "original": {
@@ -861,11 +861,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796724561,
-        "narHash": "sha256-e6ez0dfqrAoB/eDW0W1GOGqevYGDL/MszbH0q2zE5AY=",
+        "lastModified": 1796772669,
+        "narHash": "sha256-mmp+p/lTmnk+tpmDy8u2JxSeMpnAdZDLWvQPZeMcd3g=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "617b73090e64b30d952343846bc1f27ebc8fe58f",
+        "rev": "6d0b473393b1e52e5830386996123116c43f5900",
         "type": "github"
       },
       "original": {
