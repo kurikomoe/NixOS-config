@@ -23,19 +23,19 @@ function __cd_home_if_started_in_windows_user_dir
 end
 
 function enter_nu_if_9p
-    if test "$__entered_nu_for_9p" -eq 1
+    if not __is_windows_mount_dir "$PWD"
         return
     end
 
-    if not __is_windows_mount_dir "$PWD"
+    if test "$__entered_nu_for_9p" -eq 1
         return
     end
 
     if command -q nu.exe
         echo "Entering Windows because you're in a Windows directory."
+        # Auto-enter only once per fish session, even after leaving Windows mounts.
         set -g __entered_nu_for_9p 1
         nu.exe
-        set -g __entered_nu_for_9p 0
     else
         echo "nu.exe not found in PATH"
     end
