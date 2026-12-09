@@ -112,7 +112,7 @@ in
                 stdenv.cc.cc.lib
                 openssl
                 icu
-                libz
+                zlib
                 libcap
                 coreutils-full
               ];
