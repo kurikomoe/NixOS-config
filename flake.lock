@@ -45,11 +45,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796925338,
-        "narHash": "sha256-qXGanHYAkL9Jrm1B95Objemsn1XQRIwNNgLMizboyeM=",
+        "lastModified": 1797272072,
+        "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a",
+        "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
         "type": "github"
       },
       "original": {
@@ -573,11 +573,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1797241472,
-        "narHash": "sha256-mRwUpv7uJi4kKx9mA0DWCFNpN1oAlLQwHwabVpHJXf8=",
+        "lastModified": 1797287227,
+        "narHash": "sha256-j2CqRIjvwrDC/mgyjeoVTNnFsyd9IFDuiYuzlcBuBik=",
         "owner": "kurikomoe",
         "repo": "nur-packages",
-        "rev": "0d10cc842a33ca4677fb864e0bd7ca21cd9c904e",
+        "rev": "2e15a90b1d323d2fc6e5f4f77fecdd09e8c42a37",
         "type": "github"
       },
       "original": {
@@ -861,11 +861,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797241809,
-        "narHash": "sha256-ez47IdH+l8VD4Zee2Kw2Fy2qycMNY1QB++iWdIgem9M=",
+        "lastModified": 1797291024,
+        "narHash": "sha256-jdYjGOvDTxCHFxWD1gMDRts2xQhULfZOeGJDkrbkhXA=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "83d797d9ef88aa791ae0ae072d81ba34d4e55a16",
+        "rev": "1dcabb985d7586b52814c6c8169c81d08fe273a5",
         "type": "github"
       },
       "original": {
