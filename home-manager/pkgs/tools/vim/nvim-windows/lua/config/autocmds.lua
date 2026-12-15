@@ -7,9 +7,9 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- 仅保存真实文件的视图，避免文件树、终端及临时窗口产生 view 文件。
+-- Undotree 等插件会先给临时面板命名，再设置 buftype。只处理磁盘上的文件。
 local function is_file(buf)
-  return vim.bo[buf].buftype == "" and vim.api.nvim_buf_get_name(buf) ~= ""
+  return vim.bo[buf].buftype == "" and vim.fn.filereadable(vim.api.nvim_buf_get_name(buf)) == 1
 end
 vim.api.nvim_create_autocmd("BufWinLeave", {
   group = group,
@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
   group = group,
   callback = function(args)
     if is_file(args.buf) then
-      vim.cmd("silent! loadview")
+      pcall(vim.cmd.loadview) -- 首次打开时还没有保存过视图。
     end
   end,
 })

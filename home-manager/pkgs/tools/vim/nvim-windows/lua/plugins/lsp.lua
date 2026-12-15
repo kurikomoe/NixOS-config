@@ -38,18 +38,14 @@ return {
       -- 只在工具缺失时刷新 registry；安装完成后启动无需联网。
       vim.schedule(function()
         local registry = require("mason-registry")
-        local wanted = {
-          "alejandra",
-          "autopep8",
-          "isort",
-          "pylint",
-          "python-lsp-server",
-          "tombi",
-          "stylua",
-          "ruff",
-          "prettier",
-          "shfmt",
-        }
+        local wanted = { "tombi", "stylua", "ruff", "prettier", "shfmt" }
+        -- Mason 通过 Cargo 构建 Alejandra，通过 Python 虚拟环境安装 PyPI 包。
+        if vim.fn.executable("cargo") == 1 then
+          table.insert(wanted, "alejandra")
+        end
+        if vim.fn.executable("python") == 1 or vim.fn.executable("python3") == 1 then
+          vim.list_extend(wanted, { "autopep8", "isort", "pylint", "python-lsp-server" })
+        end
         if vim.fn.executable("go") == 1 then
           vim.list_extend(wanted, { "goimports", "gofumpt" })
         end

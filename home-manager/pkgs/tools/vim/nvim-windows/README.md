@@ -1,6 +1,6 @@
 # Neovim Windows 配置与部署
 
-本目录由 `../nvim` 的模块化 Lua 配置适配而来，用于 **Windows 原生 Neovim**。保留 PaperColor 深色主题、原有 Leader 键位、文件树、搜索、补全、原生 LSP、格式化和持久化撤销。无需 Nix、Home Manager 或 WSL。
+本目录用于 **Windows 原生 Neovim**，与 `../nvim` 共用同一套 `onehalfdark` 深色主题、Leader 键位、which-key 提示、Markdown 渲染、文件树、搜索、补全、原生 LSP、格式化和持久化撤销设置。无需 Nix、Home Manager 或 WSL。
 
 入口是 `init.lua`，基础配置在 `lua/config/`，插件配置在 `lua/plugins/`。旧 `init.vim`、CoC 设置和旧 GUI 配置没有复制过来，避免双入口及主题冲突。原 `nvim` 目录继续用于原有环境。
 
@@ -18,7 +18,7 @@
 | curl、GNU tar、7-Zip | 下载及解压 parser、Mason 工具 |
 | tree-sitter CLI **0.26.1+** | 编译语法 parser，使用原生发行包，不通过 npm 安装 |
 | C 编译器 | 推荐 MinGW GCC；安装后 `gcc.exe` 必须在 PATH 中 |
-| diffutils | Undotree 差异比较；需要可执行的 `diff.exe` |
+| diffutils（可选） | Undotree 差异比较，已有 Scoop 版 Git 时可复用它的 `diff.exe` |
 
 这些版本约束来自仓库保留的 [Treesitter 版本说明](https://github.com/nvim-treesitter/nvim-treesitter/blob/61df84986b4b4ec469ee745a182e433d49f8c27e/README.md)。Mason 的 Windows 解压依赖见[官方要求](https://github.com/mason-org/mason.nvim#requirements)。安装器提供的版本可能变化，以实际版本输出为准。
 
@@ -75,7 +75,9 @@ Windows 自带的 `tar.exe` 可能是 bsdtar；若 Mason 报解压错误，确�
 nvim --clean --headless -c 'lua print(vim.fn.stdpath("config")); print(vim.fn.stdpath("data")); print(vim.fn.stdpath("state"))' -c qa
 ```
 
-默认路径的备份与部署命令如下。它会将旧配置和旧数据改名保留，然后复制新配置；首次启动会重新安装插件。
+已有这套 Lua 配置时，先备份 `%LOCALAPPDATA%\nvim`，再将本目录的 `init.lua`、`lua\` 和 `lazy-lock.json` 复制进去。保留本机的 `ginit.vim` 和 `nvim-data`，就能继续使用原来的 GUI 字体、插件和撤销历史。
+
+如果要全新部署，下面的命令会将旧配置和旧数据改名保留，然后复制新配置。首次启动会重新安装插件。
 
 ```powershell
 $source = (Resolve-Path -LiteralPath '.\nvim-windows' -ErrorAction Stop).Path
@@ -124,7 +126,7 @@ nvim
 
 - Lazy 使用本目录的 `lazy-lock.json` 作为首次安装基线。
 - Treesitter 自动补装原配置的 24 种语言 parser。若缺少 CLI、下载工具或 C 编译器，会提示并跳过安装，基本编辑及已有 parser 仍可用。安装依赖后重启即可补装；可以用 `:TSInstall lua` 验证单个 parser。
-- Mason 自动安装缺失的语言服务器及 Stylua、Ruff、Prettier、shfmt。检测到 Go 后再安装 Go 服务及格式化器。
+- Mason 会补装缺失的语言服务器和 Stylua、Ruff、Prettier、shfmt、Tombi。检测到 Go 后补装 Go 服务和格式化器，检测到 Cargo 后补装 Alejandra，检测到 `python` 或 `python3` 后补装 autopep8、isort、pylint 和 python-lsp-server。Python 的默认语言服务仍是 Pyright。
 - 安装过程是异步的，`:Lazy` 完成不代表 Mason 和 parser 已全部安装完成。
 
 Go 环境变量中的 `~/` 和 `~\` 会展开为用户目录；多项 `GOPATH` 使用 Windows 的分号 `;` 分隔，保留 `C:\...` 等绝对路径。检查可用 `:lua print(vim.env.GOPATH, vim.env.GOMODCACHE, vim.env.GOCACHE)`。
@@ -168,7 +170,7 @@ Windows Terminal 若拦截 Alt+数字或 Ctrl+Shift 等组合，可调整终端�
 
 - Telescope 使用内置 Lua sorter，文件与全文搜索保留；默认不编译 `telescope-fzf-native.nvim`，不要求 GNU Make。
 - LuaSnip 不自动编译可选的 `jsregexp`。普通片段及占位符可用，依赖正则转换的 LSP / VS Code 片段功能受限。确有需要时，按 [LuaSnip Windows 构建说明](https://github.com/L3MON4D3/LuaSnip#install) 准备 Make、C 编译器及 Git 的 `sh.exe`，再在 `lua/plugins/cmp.lua` 添加 `build = "make install_jsregexp"` 并执行 `:Lazy build LuaSnip`。
-- Undotree 使用 `diff.exe`，避免调用 PowerShell 的同名别名。找不到该程序时不加载撤销树插件，原生 `u` / Ctrl+R 及持久化撤销仍可用。安装 Scoop 的 `diffutils` 后重启即可启用撤销树；PowerShell 的 `diff` 别名不能替代 GNU diff。
+- Undotree 先找 PATH 中的 `diff.exe`，再尝试 Scoop 版 Git 自带的 `usr/bin/diff.exe`。两处都找不到时，原生 `u` / Ctrl+R 及持久化撤销仍可用。安装 `diffutils` 后重启即可启用撤销树。
 - 没有强制 OSC52，不依赖 xclip、Linux 路径或 Nix 提供的工具包。
 
 ## 6. 更新、回滚与排错
@@ -203,8 +205,10 @@ Windows Terminal 若拦截 Alt+数字或 Ctrl+Shift 等组合，可调整终端�
 
 完整安装后可离线使用已有插件和工具；仍缺少的工具需要联网安装。字体、终端快捷键和剪贴板交互应在实际使用的终端中确认。
 
-## 7. 本次验证范围
+## 7. 验证记录
+
+Windows 原生 Neovim 0.13.0 已验证 `onehalfdark`、which-key、Markdown、保存格式化开关、文件树、Telescope 和补全模块加载。Undotree 使用 Scoop 版 Git 自带的 `diff.exe`，已验证差异面板能显示新增的行。
 
 在 Windows 原生 Neovim 0.12.5 下使用临时 XDG 目录验证，未部署到当前用户的正式配置目录。Lua 语法、锁文件 JSON、文档 PowerShell 示例语法检查通过；安装并核对了插件锁定提交，验证了主题、补全模块加载、文件树、含中文及空格路径的文件搜索、CRLF 识别、PowerShell 7 和 Windows PowerShell 外部命令的中文输出、交互终端启动、Go 路径展开及缺 Git 时的回退。Windows 剪贴板 provider 检测通过，未修改系统剪贴板进行读写测试。
 
-本机缺少 tree-sitter CLI、C 编译器、Go 和 diff.exe，因此验证了相关缺依赖分支，未验证 parser 编译、Go 工具安装或 Undotree 差异面板；也未逐个完成所有 Mason 工具的安装及 LSP 连接测试。
+未验证额外 parser 的编译、Go 工具安装及所有语言的 LSP 连接。

@@ -1,6 +1,18 @@
 -- lua/plugins/motion.lua
 -- 光标移动 / 跳转 / 注释 / 窗口交换
 
+-- Scoop 的 Git 自带 diff.exe，但通常只有 git.exe 在 PATH 里。
+local diff_command = "diff.exe"
+if vim.fn.executable(diff_command) == 0 then
+  local scoop = vim.fs.normalize(vim.env.SCOOP or "~/scoop")
+  local git_diff = vim.fs.joinpath(scoop, "apps/git/current/usr/bin/diff.exe")
+  -- Undotree 直接拼接 shell 命令。路径含空格时优先使用 Windows 短路径。
+  local short = vim.fn.fnamemodify(git_diff, ":8")
+  if short:match("^[%w:/\\._~%-]+$") then
+    diff_command = short
+  end
+end
+
 return {
   ------------------------------------------------------------
   -- Sneak
@@ -88,7 +100,7 @@ return {
   {
     "mbbill/undotree",
     cond = function()
-      return vim.fn.executable("diff.exe") == 1
+      return vim.fn.executable(diff_command) == 1
     end,
     cmd = { "UndotreeToggle", "UndotreeFocus" },
     keys = {
@@ -99,7 +111,7 @@ return {
       vim.g.undotree_WindowLayout = 3
       vim.g.undotree_SetFocusWhenToggle = 1
       -- 使用可执行文件名，避免 PowerShell 的 diff（Compare-Object 别名）。
-      vim.g.undotree_DiffCommand = "diff.exe"
+      vim.g.undotree_DiffCommand = diff_command
     end,
   },
 
