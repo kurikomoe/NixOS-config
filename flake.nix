@@ -208,7 +208,23 @@
     self,
     flake-parts,
     ...
-  }:
+  }: let
+    # NUR 的 flake 会遍历所有包，连停用的 OpenCode 也会拉取源码。直接导入包集可以按需取包。
+    kurikoNur = pkgs:
+      import inputs.kuriko-nur {
+        inherit (inputs.kuriko-nur) inputs;
+        # 保留 NUR 给字体构建用的 picosvg 覆盖，避免更换 kuriko-all-fonts 的依赖。
+        pkgs = pkgs.extend (_: prev: {
+          pythonPackagesExtensions =
+            prev.pythonPackagesExtensions
+            ++ [
+              (_: py: {
+                picosvg = py.picosvg.overridePythonAttrs {doCheck = false;};
+              })
+            ];
+        });
+      };
+  in
     flake-parts.lib.mkFlake {inherit inputs;} rec {
       imports = [
         inputs.home-manager.flakeModules.home-manager
@@ -281,7 +297,7 @@
             nurpkgs = pkgs-unstable;
           };
 
-          pkgs-kuriko-nur = inputs.kuriko-nur.packages.${system};
+          pkgs-kuriko-nur = kurikoNur pkgs-stable;
 
           agenix = import inputs.agenix {inherit system;};
 
@@ -330,7 +346,7 @@
       }: let
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
-        pkgs-kuriko-nur = inputs.kuriko-nur.legacyPackages.${system};
+        pkgs-kuriko-nur = kurikoNur pkgs;
 
         checksDeploy =
           builtins.mapAttrs

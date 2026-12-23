@@ -33,8 +33,8 @@
 in {
   home.packages = with pkgs; [
     # repos.pkgs-kuriko-nur.opencode-bin
-    repos.pkgs-unstable.opencode
-    oc
+    # repos.pkgs-unstable.opencode
+    # oc
   ];
 
   home.file = {
