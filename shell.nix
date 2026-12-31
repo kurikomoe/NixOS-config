@@ -25,7 +25,11 @@ in rec {
     src = ./.;
 
     hooks = {
-      commitizen.enable = true;
+      commitizen = {
+        enable = true;
+        # commitizen 4.19.4 要求 deprecated < 2，git-hooks 跟随的 unstable 已升到 3.0.1。
+        package = pkgs.commitizen;
+      };
       alejandra.enable = true;
       trufflehog = {
         enable = true;
