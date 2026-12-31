@@ -18,6 +18,7 @@ in {
 
     ./aicoding/opencode.nix
     ./aicoding/codex.nix
+    ./aicoding/default.nix
 
     # ./frameworks/tauri.nix
   ];
