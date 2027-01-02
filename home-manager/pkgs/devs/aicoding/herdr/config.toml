@@ -1,0 +1,99 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[terminal]
+default_shell = "/run/current-system/sw/bin/fish"
+new_cwd = "follow"
+
+[ui]
+prompt_new_tab_name = false
+prompt_new_workspace_name = true
+confirm_close = true
+mouse_scroll_lines = 1
+
+[keys]
+# 再按一次 Ctrl+A 会把 Ctrl+A 发送给窗格内的程序。
+prefix = "ctrl+a"
+detach = "prefix+d"
+reload_config = "prefix+shift+r"
+help = "prefix+?"
+
+# tmux 窗口对应 Herdr 标签页。B / F 及 < / > 移动当前标签页。
+new_tab = "prefix+c"
+rename_tab = ["prefix+comma", "prefix+shift+t"]
+close_tab = "prefix+ampersand"
+previous_tab = ["prefix+p", "prefix+ctrl+p"]
+next_tab = ["prefix+n", "prefix+ctrl+n"]
+move_tab_previous = ["prefix+shift+b", "prefix+<"]
+move_tab_next = ["prefix+shift+f", "prefix+>"]
+switch_tab = "prefix+1..9"
+
+# pain-control 的反斜杠和下划线在 Herdr 中也只切分当前窗格。
+split_vertical = ["prefix+|", "prefix+backslash", "prefix+%", "prefix+v"]
+split_horizontal = ["prefix+minus", "prefix+_", 'prefix+"']
+focus_pane_left  = ["prefix+h", "prefix+ctrl+h", "prefix+left"]
+focus_pane_down  = ["prefix+j", "prefix+ctrl+j", "prefix+down"]
+focus_pane_up    = ["prefix+k", "prefix+ctrl+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+ctrl+l", "prefix+right"]
+resize_pane_left  = ["prefix+shift+h", "prefix+ctrl+left", "prefix+alt+left"]
+resize_pane_down  = ["prefix+shift+j", "prefix+ctrl+down", "prefix+alt+down"]
+resize_pane_up    = ["prefix+shift+k", "prefix+ctrl+up", "prefix+alt+up"]
+resize_pane_right = ["prefix+shift+l", "prefix+ctrl+right", "prefix+alt+right"]
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+# a 和 S 近似回切，Herdr 只记录上一个窗格。
+last_pane = ["prefix+;", "prefix+a", "prefix+shift+s"]
+close_pane = "prefix+x"
+zoom = "prefix+z"
+
+# 复制模式内使用 Herdr 内置的 v 选区、y 复制。
+copy_mode = "prefix+["
+
+# tmux 会话对应 Herdr 工作区。g 保留 Herdr 的会话导航。
+workspace_picker = ["prefix+s", "prefix+w"]
+goto = "prefix+g"
+new_workspace = ["prefix+shift+c", "prefix+shift+n"]
+rename_workspace = ["prefix+$", "prefix+shift+w"]
+close_workspace = "prefix+shift+x"
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+
+# s 和 o 已用于工作区列表和窗格轮换。
+settings = "prefix+alt+s"
+open_notification_target = "prefix+shift+o"
+
+# Herdr 原生编号从 1 开始，0 也可以回到第一个标签页。
+[[keys.command]]
+key = "prefix+0"
+type = "shell"
+description = "首个标签页"
+command = '''
+tab=$("$HERDR_BIN_PATH" tab list --workspace "$HERDR_ACTIVE_WORKSPACE_ID" | jq -er '(.result // .).tabs[0].tab_id') &&
+  exec "$HERDR_BIN_PATH" tab focus "$tab"
+'''
+
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+description = "将窗格移到新标签页"
+command = 'exec "$HERDR_BIN_PATH" pane move "$HERDR_ACTIVE_PANE_ID" --new-tab --focus'
+
+[[keys.command]]
+key = "prefix+@"
+type = "shell"
+description = "将窗格移到新工作区"
+command = 'exec "$HERDR_BIN_PATH" pane move "$HERDR_ACTIVE_PANE_ID" --new-workspace --focus'
+
+[[keys.command]]
+key = "prefix+shift+y"
+type = "shell"
+description = "复制当前目录到 WSL 剪贴板"
+command = 'test -n "$HERDR_ACTIVE_PANE_CWD" && printf "%s" "$HERDR_ACTIVE_PANE_CWD" | clip.exe'
+
+[[keys.command]]
+key = "prefix+space"
+type = "shell"
+description = "打开 Herdr Palette"
+command = '"$HERDR_BIN_PATH" plugin pane open --plugin cesarferreira.herdr-palette --entrypoint picker'

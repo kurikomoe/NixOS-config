@@ -45,11 +45,12 @@
       nixpkgs = nixpkgs-hm;
       pkgs = pkgs-hm;
 
-      # modules = [
-      #   ({pkgs, ...}: {
-      #     nix.package = pkgs.nix;
-      #   })
-      # ];
+      modules = [
+        "${root.hm-pkgs}/devs/aicoding/herdr/plugins.nix"
+        # ({pkgs, ...}: {
+        #   nix.package = pkgs.nix;
+        # })
+      ];
     });
 
   os-config = import "${root.base}/devices/KurikoG14/nixos.nix" (p

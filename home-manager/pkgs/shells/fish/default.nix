@@ -1,4 +1,5 @@
 p @ {
+  config,
   root,
   inputs,
   pkgs,
@@ -74,6 +75,11 @@ in {
   home.packages = with pkgs; [];
 
   home.shellAliases = {};
+
+  xdg.configFile."fish/conf.d/00-herdr-tmpdir.fish" = {
+    enable = config.programs.fish.enable;
+    source = ./00-herdr-tmpdir.fish;
+  };
 
   programs = {
     dircolors.enableFishIntegration = true;
