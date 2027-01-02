@@ -1,0 +1,11 @@
+{
+  "global": { "ctrl-a": "mod.open:tui-prefix" },
+  "terminal": { "ctrl-a": "mod.open:tui-prefix" },
+  "mod:tui-prefix": {
+    "ctrl-a": "tui-prefix.literal",
+    "alt-left": "tui-prefix.resize-left",
+    "alt-right": "tui-prefix.resize-right",
+    "alt-up": "tui-prefix.resize-up",
+    "alt-down": "tui-prefix.resize-down"
+  }
+}

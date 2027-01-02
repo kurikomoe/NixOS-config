@@ -1,0 +1,5 @@
+{
+  "title": "Ctrl+A",
+  "place": "none",
+  "overlay": { "kind": "popup", "at": "top", "offset": 34, "width": 520, "height": 74 }
+}
